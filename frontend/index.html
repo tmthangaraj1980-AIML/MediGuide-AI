@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediGuide AI | Healthy Living</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark">✦</span> MediGuide <strong>AI</strong></div><span class="top-note">Article-grounded health education</span></header>
+  <main class="shell">
+    <div class="intro"><div><span class="eyebrow">EXPLORE HEALTHY LIVING</span><h1>Learn better. Ask as you read.</h1><p>Browse a topic, read an article, and ask the assistant about what you see.</p></div><span class="stage-pill">AI-powered health learning</span></div>
+    <div class="workspace">
+      <aside class="sidebar"><h2>Topics</h2><nav id="categories" aria-label="Article categories"></nav><h2>Articles</h2><div id="article-list" class="article-list"></div></aside>
+      <article class="reader"><span id="article-category" class="eyebrow"></span><h2 id="article-title">Loading article...</h2><p id="article-summary" class="summary"></p><div id="article-sections"></div><div id="article-source" class="article-source"></div><div class="disclaimer">Educational demonstration only. Not personalized medical advice.</div></article>
+      <section class="assistant-panel" aria-label="Article assistant"><div class="assistant-heading"><span class="bot-symbol">✦</span><div><h2>Ask MediGuide</h2><p>Answers about your current article</p></div></div><div id="context-label" class="context-label">Select an article</div><div id="messages" class="messages" role="log" aria-live="polite"></div><div class="question-area"><p class="suggest-title">Suggested questions</p><div id="suggestions" class="suggestions"></div><form id="chat-form"><label class="sr-only" for="question">Your question</label><input id="question" maxlength="500" placeholder="Ask about this article..." required><button id="send" type="submit">Send</button></form><p class="chat-footnote">AI-generated educational summaries from the selected article; not medical advice.</p></div></section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "healthy-eating-basics",
+    "category": "Diet and Nutrition",
+    "title": "Healthy Eating Basics",
+    "summary": "An introduction to balanced eating and hydration.",
+    "sections": [
+      {"id": "variety", "heading": "Choose a variety of foods", "text": "A balanced eating pattern includes a variety of vegetables, fruits, whole grains, protein foods and other nutritious choices. Needs vary by person."},
+      {"id": "hydration", "heading": "Stay hydrated", "text": "Drinking water regularly helps the body function. Fluid needs differ with activity, weather and individual health needs."}
+    ],
+    "suggested_questions": ["What does balanced eating mean?", "Why is hydration important?"],
+    "faq": [
+      {"question": "What does balanced eating mean?", "answer": "The article describes balanced eating as choosing a variety of vegetables, fruits, whole grains and protein foods.", "section_id": "variety"},
+      {"question": "Why is hydration important?", "answer": "The article explains that drinking water regularly supports normal body function and that fluid needs vary.", "section_id": "hydration"}
+    ]
+  },
+  {
+    "id": "everyday-movement",
+    "category": "Lifestyle and Wellness",
+    "title": "Everyday Movement",
+    "summary": "Simple ways to add movement to daily routines.",
+    "sections": [
+      {"id": "movement", "heading": "Make movement part of your day", "text": "Walking, stretching and other enjoyable activities can support general wellbeing. Start with activities appropriate for your abilities."}
+    ],
+    "suggested_questions": ["How can I move more during the day?"],
+    "faq": [
+      {"question": "How can I move more during the day?", "answer": "The article suggests walking, stretching and other enjoyable activities suited to your abilities.", "section_id": "movement"}
+    ]
+  },
+  {
+    "id": "sleep-routines",
+    "category": "Health Tips",
+    "title": "Building a Sleep Routine",
+    "summary": "General habits that can support consistent sleep.",
+    "sections": [
+      {"id": "routine", "heading": "Keep a regular routine", "text": "Going to bed and waking up at consistent times can help build a regular sleep routine. A calm bedtime environment may also help."}
+    ],
+    "suggested_questions": ["What habits support a sleep routine?"],
+    "faq": [
+      {"question": "What habits support a sleep routine?", "answer": "The article recommends consistent sleep and wake times and a calm bedtime environment.", "section_id": "routine"}
+    ]
+  }
+]

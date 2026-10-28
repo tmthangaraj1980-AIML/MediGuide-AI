@@ -1,0 +1,1 @@
+COPY your existing 100-article articles.json here. Do not run ingestion unless the dataset is missing.
