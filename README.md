@@ -3,9 +3,12 @@ title: MediGuide AI
 emoji: 🩺
 colorFrom: blue
 colorTo: green
-sdk: docker
-app_port: 7860
+sdk: gradio
+sdk_version: 6.33.0
+app_file: app.py
 pinned: false
+license: mit
+short_description: Article-grounded Medical RAG Assistant with LangGraph
 ---
 
 # MediGuide AI
@@ -40,7 +43,7 @@ questions based on selected MedlinePlus articles.
 | Deep Learning | PyTorch CPU |
 | Workflow | LangGraph |
 | LLM | Groq, optional Gemini |
-| Deployment | Docker, Hugging Face Spaces |
+| Deployment | Hugging Face Spaces (app.py entry point); Dockerfile also included |
 
 ## Architecture
 
@@ -119,15 +122,16 @@ API documentation: http://127.0.0.1:7860/docs
 
 ## Hugging Face Spaces Deployment
 
-1. Create a Hugging Face Space with Docker SDK.
-2. Upload the project source and article dataset.
-3. Configure GROQ_API_KEY under Space Secrets.
+1. Create a Hugging Face Space with the Gradio SDK.
+2. Push the project source, including data/articles.json and app.py.
+3. Add GROQ_API_KEY as a Space secret and GROQ_MODEL as a Space variable.
 4. Configure optional fallback credentials if required.
-5. Allow Docker to build the application and FAISS index.
+5. On first start, app.py builds the FAISS index and serves the
+   FastAPI application on port 7860.
 6. Verify the public application after startup.
 
-The Dockerfile uses Python 3.11, CPU-only PyTorch
-and application port 7860.
+A Dockerfile (Python 3.11, CPU-only PyTorch, port 7860) is also
+included for any Docker-based host.
 
 ## LangGraph Workflow
 
