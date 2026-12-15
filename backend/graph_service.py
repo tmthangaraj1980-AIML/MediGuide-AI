@@ -6,7 +6,8 @@ A similarity score is only a relevance signal, not proof of answer sufficiency.
 from __future__ import annotations
 from typing import TypedDict
 from langgraph.graph import StateGraph, START, END
-from .rag_service import retrieve
+from functools import lru_cache
+from .rag_service import model, retrieve
 from .llm_service import answer_with_fallback
 
 class ChatState(TypedDict, total=False):
@@ -20,8 +21,37 @@ class ChatState(TypedDict, total=False):
     source_section_id: str | None
 
 
+# Overview questions ("what is this article about?") share few words with any
+# passage, so they score below the relevance gate. When a question is close to
+# one of these examples, the article title is added to the search query.
+OVERVIEW_EXAMPLES = [
+    "What is this article about?",
+    "What does this article say?",
+    "Summarize this article.",
+    "Give me a summary.",
+    "What are the main points of this article?",
+    "What are the key points?",
+    "Give me an overview.",
+    "Explain this topic in simple words.",
+]
+OVERVIEW_THRESHOLD = 0.55
+
+
+@lru_cache(maxsize=1)
+def _overview_vectors():
+    return model().encode(OVERVIEW_EXAMPLES, normalize_embeddings=True)
+
+
+def is_overview_question(question: str) -> bool:
+    vector = model().encode([question], normalize_embeddings=True)
+    return float((vector @ _overview_vectors().T).max()) >= OVERVIEW_THRESHOLD
+
+
 def retrieve_node(state: ChatState) -> dict:
-    return {"passages": retrieve(state["question"], state["article"]["id"], k=5)}
+    question = state["question"]
+    article = state["article"]
+    query = f"{article['title']}: {question}" if is_overview_question(question) else question
+    return {"passages": retrieve(query, article["id"], k=5)}
 
 
 def check_node(state: ChatState) -> dict:

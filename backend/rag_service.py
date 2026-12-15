@@ -53,7 +53,9 @@ def make_chunks(articles: list[dict], max_chars: int = 650, overlap: int = 100) 
 
 @lru_cache(maxsize=1)
 def model():
-    return SentenceTransformer(MODEL_NAME)
+    # Always use the CPU: on ZeroGPU Spaces PyTorch reports a GPU that is not
+    # usable outside @spaces.GPU functions, which corrupts the embeddings.
+    return SentenceTransformer(MODEL_NAME, device="cpu")
 
 
 def build_index(articles: list[dict]) -> tuple[int, int]:
