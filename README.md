@@ -1,37 +1,181 @@
-# MediGuide AI — Article-grounded RAG with LangGraph
+---
+title: MediGuide AI
+emoji: 🩺
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
 
-Full-stack FastAPI + vanilla HTML/CSS/JS educational article reader. Sentence Transformers + FAISS retrieve passages from the **selected** MedlinePlus article. LangGraph routes retrieval → relevance check → grounded LLM generation or abstention. Groq primary, optional second Groq model, optional Gemini fallback.
+# MediGuide AI
 
-## Important: keep your existing 100 articles
-This release ZIP intentionally **does not contain** `data/articles.json`, FAISS files or `.env`. Do not overwrite/delete your existing project data. Back up `data/articles.json` first, then merge the code or copy your 100-article file into the new project's `data/` folder. The archive contains no real API keys.
+### Article-Grounded Medical RAG Assistant with LangGraph
 
-## Setup (Windows PowerShell)
-```powershell
-py -m venv venv
-.\venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-Copy-Item .env.example .env
-# Edit .env and add GROQ_API_KEY
-python scripts/build_rag_index.py
-python -m uvicorn backend.main:app --reload
+MediGuide AI is an educational medical article reader
+that uses Retrieval-Augmented Generation (RAG) to answer
+questions based on selected MedlinePlus articles.
+
+## Key Features
+
+- Article-specific semantic retrieval
+- Sentence Transformers text embeddings
+- FAISS vector similarity search
+- LangGraph workflow orchestration
+- Groq LLM with optional fallback models
+- Relevance-based response generation and abstention
+- Source-grounded responses
+- FastAPI REST API
+- Responsive HTML, CSS and JavaScript frontend
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Language | Python 3.11 |
+| Backend | FastAPI |
+| Frontend | HTML, CSS, JavaScript |
+| Embeddings | Sentence Transformers |
+| Vector Search | FAISS |
+| Deep Learning | PyTorch CPU |
+| Workflow | LangGraph |
+| LLM | Groq, optional Gemini |
+| Deployment | Docker, Hugging Face Spaces |
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[User Question] --> B[FastAPI]
+    B --> C[LangGraph Retrieval]
+    C --> D[Sentence Transformers and FAISS]
+    D --> E[Relevance Check]
+    E -->|Relevant| F[LLM Generation]
+    E -->|Insufficient Evidence| G[Abstain]
+    F --> H[Answer and Source]
+    G --> H
+    H --> I[Frontend]
 ```
-Visit http://127.0.0.1:8000 . You need to build the index only when the dataset, chunking or embeddings change. Do not run ingestion every time.
 
-## Deployment
-Build: `pip install -r requirements.txt && python scripts/build_rag_index.py`
-Start: `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
-The deployment must have `data/articles.json` available and enough RAM for sentence-transformers + FAISS. Add `GROQ_API_KEY` as a secret environment variable. A free-tier host may not have enough resources.
+## Dataset
 
-## LangGraph nodes
-- `retrieve`: top-5 chunks from the current article only
-- `check`: relevance gate (not a factuality or completeness guarantee)
-- `generate`: grounded prompt; Groq primary, Groq fallback, optional Gemini
-- `abstain`: no relevant passages
+The application uses a collection of 100 MedlinePlus
+medical articles.
 
-**Limitation:** The article can mention a term without defining it. The assistant will abstain if retrieved passages do not provide enough evidence. No broader MedlinePlus search or independent medical verification is implemented. This is educational software, not a diagnostic or medical advice tool.
+The dataset is stored in data/articles.json.
+Preserve this file during installation and deployment.
 
-## API
-- `GET /api/health`
-- `GET /api/articles`
-- `GET /api/articles/{id}`
-- `POST /api/chat` JSON: `{"article_id":"...", "question":"..."}`
+The FAISS index is generated from the article dataset.
+
+## Local Installation - Ubuntu / WSL
+
+Tested with Python 3.11.18 and CPU-only PyTorch.
+
+Install uv from its official documentation:
+https://docs.astral.sh/uv/getting-started/installation/
+
+```bash
+uv python install 3.11
+uv venv --python 3.11 ~/mediguide-venv
+source ~/mediguide-venv/bin/activate
+
+uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+uv pip install -r requirements.txt
+uv pip check
+```
+
+## Environment Configuration
+
+If an environment file does not already exist:
+
+```bash
+cp -n .env.example .env
+```
+
+Configure GROQ_API_KEY in the .env file.
+Optional fallback credentials can be configured
+according to .env.example.
+
+Never commit API keys or the .env file.
+
+## Build the RAG Index
+
+```bash
+python -m scripts.build_rag_index
+```
+
+Rebuild only when the dataset, chunking configuration,
+embedding model or index compatibility changes.
+
+## Run the Application
+
+```bash
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 7860
+```
+
+Application: http://127.0.0.1:7860
+
+API documentation: http://127.0.0.1:7860/docs
+
+## Hugging Face Spaces Deployment
+
+1. Create a Hugging Face Space with Docker SDK.
+2. Upload the project source and article dataset.
+3. Configure GROQ_API_KEY under Space Secrets.
+4. Configure optional fallback credentials if required.
+5. Allow Docker to build the application and FAISS index.
+6. Verify the public application after startup.
+
+The Dockerfile uses Python 3.11, CPU-only PyTorch
+and application port 7860.
+
+## LangGraph Workflow
+
+- retrieve: Retrieve top-5 chunks from the selected article.
+- check: Evaluate retrieval relevance.
+- generate: Generate a grounded LLM response.
+- abstain: Respond when relevant evidence is insufficient.
+
+The relevance gate does not guarantee factual accuracy
+or completeness.
+
+## API Endpoints
+
+| Method | Endpoint |
+|---|---|
+| GET | /api/health |
+| GET | /api/articles |
+| GET | /api/articles/{id} |
+| POST | /api/chat |
+
+Example chat request:
+
+```json
+{
+  "article_id": "...",
+  "question": "What are the common symptoms?"
+}
+```
+
+## Limitations and Medical Disclaimer
+
+MediGuide AI is an educational prototype, not a medical
+diagnostic or treatment recommendation system.
+
+Responses are limited to retrieved article content.
+Independent medical verification is not implemented.
+Users should consult qualified healthcare professionals
+for medical decisions.
+
+Do not submit personal or confidential patient information.
+
+## Developer
+
+Thangaraj T
+
+M.E. Computer Science and Engineering - AI & ML
+
+- GitHub: https://github.com/tmthangaraj1980-AIML
+- LinkedIn: https://www.linkedin.com/in/thangaraj-t-340169158/
+- Portfolio: https://tmthangaraj1980-aiml.github.io/AI-ML-Portfolio/
+

@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.vscode/
+.pytest_cache/
+data/rag_index.faiss
+data/rag_chunks.json
